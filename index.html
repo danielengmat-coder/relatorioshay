@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Atividade CRM - Timeline</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800">
+    <div class="min-h-screen p-4 md:p-8">
+        <div class="max-w-3xl mx-auto">
+            
+            <!-- Header -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-8 border border-gray-100">
+                <h1 class="text-2xl font-bold text-slate-900 mb-2">Análise de Atividade CRM</h1>
+                <p class="text-slate-500 mb-6">Usuária: Shaylane Leopoldino | Data: 23 de Abril de 2026</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                        <div class="text-blue-500 font-semibold text-sm uppercase tracking-wider">Total de Ações</div>
+                        <div class="text-2xl font-bold text-slate-800">43 Registros</div>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                        <div class="text-indigo-500 font-semibold text-sm uppercase tracking-wider">Tempo Estimado</div>
+                        <div class="text-2xl font-bold text-slate-800">~2h 15m</div>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                        <div class="text-green-600 font-semibold text-sm uppercase tracking-wider">Pico de Produtiv.</div>
+                        <div class="text-2xl font-bold text-slate-800">14:45</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Container -->
+            <div id="timeline-container" class="relative border-l-2 border-gray-200 ml-4 md:ml-6">
+                <!-- Os itens da timeline serão injetados aqui via JavaScript -->
+            </div>
+            
+            <!-- Footer info -->
+            <div class="mt-8 text-center text-sm text-gray-400">
+                * Ações em massa realizadas às 14:45 foram agrupadas para melhor visualização.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados da Timeline
+        const timelineData = [
+            {
+                time: "09:25 - 09:29",
+                title: "Início do Turno & Preparação",
+                description: "Iniciou atualizando o negócio AUTOSEG para 'Implantação' e preparou atividades de Boas-Vindas.",
+                icon: "briefcase",
+                color: "bg-blue-500",
+                details: ["Atualizou negócio: AUTOSEG", "Adicionou atividade: Reunião de Boas-Vindas"]
+            },
+            {
+                time: "09:32 - 09:37",
+                title: "Bloco de Prospecção / Follow-up",
+                description: "Tentativas de contato em sequência (ligações e mensagens) para agendamentos.",
+                icon: "phone-call",
+                color: "bg-indigo-500",
+                details: ["Múltiplas notas de 'Ligar novamente'", "Mensagens para agendar reunião"]
+            },
+            {
+                time: "09:41 - 09:46",
+                title: "Gestão de Negócios (MAUA e GJ)",
+                description: "Ajustou proprietários, notas e avançou a MAUA Multimarcas para 'Kick-off Agendado'.",
+                icon: "calendar-check",
+                color: "bg-blue-500",
+                details: ["MAUA: Kick-off Agendado", "GJ Veículos: Troca de proprietário", "Ajuste de telefone de contato"]
+            },
+            {
+                time: "10:16 - 10:24",
+                title: "Foco em Kick-offs",
+                description: "Enviou mensagens de agendamento e preparou reuniões de Instalação para múltiplas contas.",
+                icon: "message-square",
+                color: "bg-indigo-500",
+                details: ["Avançou DM VEICULOS BH e IMPERIAL MULTIMARCAS", "Criou 3 atividades de Boas-Vindas + Instalação"]
+            },
+            {
+                time: "11:10 - 11:25",
+                title: "Fechamento da Manhã",
+                description: "Finalizou agendamentos, avançou etapas de implantação e criou o checklist de execução.",
+                icon: "list-todo",
+                color: "bg-blue-600",
+                details: ["MAUA MULTIMARCAS movida para Implantação", "Criou Checklist: 🏁 Próximos Passos"]
+            },
+            {
+                time: "11:25 - 14:45",
+                title: "Pausa / Trabalho Externo",
+                description: "Período sem registros no CRM (provável horário de almoço ou execução de tarefas fora da plataforma).",
+                icon: "clock",
+                color: "bg-gray-400",
+                details: [],
+                isBreak: true
+            },
+            {
+                time: "14:45 - 14:46",
+                title: "Limpeza de Backlog (Sprint de 2 min)",
+                description: "Baixa em massa de mais de 15 pendências operacionais e técnicas de uma só vez.",
+                icon: "check-circle",
+                color: "bg-green-500",
+                details: ["Concluiu 6+ atividades de 'Estoque'", "Concluiu 'FUP', 'Reconectar instância', 'Erro 4001'", "Ajustes de Horário e Localização"]
+            },
+            {
+                time: "14:49 - 14:50",
+                title: "Gestão de Renovações",
+                description: "Focou no cliente Forza Motors, atualizando propriedades e criando atividades de CS.",
+                icon: "briefcase",
+                color: "bg-purple-500",
+                details: ["Criou atividade: Renovação (CS)", "Forza Motors avançado para etapa de 'Renovação'"]
+            }
+        ];
+
+        // Renderizar a Timeline
+        const container = document.getElementById('timeline-container');
+        
+        const timelineHTML = timelineData.map(item => {
+            const isBreak = item.isBreak || false;
+            
+            // Renderiza a lista de detalhes se existir
+            let detailsHTML = '';
+            if (item.details && item.details.length > 0) {
+                detailsHTML = `
+                    <ul class="mt-3 space-y-1.5">
+                        ${item.details.map(detail => `
+                            <li class="text-sm text-slate-500 flex items-start gap-2">
+                                <span class="mt-1.5 w-1 h-1 rounded-full bg-slate-300 flex-shrink-0"></span>
+                                ${detail}
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+            }
+
+            // Retorna o bloco HTML do item
+            return `
+                <div class="mb-10 ml-8 relative group">
+                    <!-- Icon / Marker -->
+                    <span class="absolute -left-12 flex items-center justify-center w-8 h-8 rounded-full ring-4 ring-white ${item.color} text-white">
+                        <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                    </span>
+
+                    <!-- Content Box -->
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 transition-all duration-200 hover:shadow-md ${isBreak ? 'border-dashed bg-gray-50/50' : ''}">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-2 gap-2">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                ${item.title}
+                            </h3>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+                                <i data-lucide="clock" class="w-3 h-3 mr-1"></i>
+                                ${item.time}
+                            </span>
+                        </div>
+                        
+                        <p class="text-sm ${isBreak ? 'text-gray-500 italic' : 'text-slate-600'} mb-3">
+                            ${item.description}
+                        </p>
+
+                        ${detailsHTML}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // Injetar no DOM
+        container.innerHTML = timelineHTML;
+
+        // Inicializar os ícones do Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
